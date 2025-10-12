@@ -1,0 +1,40 @@
+# Gradle
+.gradle/
+build/
+bin/
+out/
+
+# Gradle Problem Reports
+**/problems-report.html
+**/build/reports/problems/
+
+# Gradle wrapper
+gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Runtime
+*.pid
+*.seed
+*.pid.lock
+
+# H2 Database
+*.db
+*.trace.db
+*.lock.db
+data/

@@ -1,0 +1,105 @@
+buildscript {
+	ext {
+		springBootVersion = '3.4.10'
+	}
+	repositories {
+		mavenCentral()
+	}
+	dependencies {
+		classpath "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
+		classpath "io.spring.gradle:dependency-management-plugin:1.1.7"
+	}
+}
+
+allprojects {
+	group = 'com.openplan'
+	version = '0.0.1-SNAPSHOT'
+	
+	repositories {
+		mavenCentral()
+	}
+}
+
+subprojects {
+	apply plugin: 'java'
+	
+	java {
+		toolchain {
+			languageVersion = JavaLanguageVersion.of(17)
+		}
+	}
+	
+	tasks.named('test') {
+		useJUnitPlatform()
+	}
+	
+}
+
+/* app 모듈 */
+project(":app") {
+	apply plugin: 'org.springframework.boot'
+	apply plugin: 'io.spring.dependency-management'
+	
+	dependencies {
+		implementation 'org.springframework.boot:spring-boot-starter-web'
+		implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+		implementation 'org.springframework.boot:spring-boot-starter-actuator'
+		implementation 'com.h2database:h2'
+		implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
+		implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+		implementation 'org.projectlombok:lombok'
+		annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+		annotationProcessor 'org.projectlombok:lombok'
+		annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+		developmentOnly 'org.springframework.boot:spring-boot-devtools'
+		
+		implementation project(":common")
+		
+		testImplementation 'org.springframework.boot:spring-boot-starter-test'
+		testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	}
+	
+	bootJar {
+		enabled = true
+		mainClass = 'com.openplan.app.AppApplication'
+		archiveFileName = 'app-server.jar'
+	}
+	jar {
+		enabled = false
+	}
+}
+
+project(":common") {
+	apply plugin: 'org.springframework.boot'
+	apply plugin: 'io.spring.dependency-management'
+	
+	dependencyManagement {
+		imports {
+			mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+		}
+	}
+	
+	dependencies {
+		implementation 'org.springframework.boot:spring-boot-starter-web'
+		implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+		implementation 'org.springframework.boot:spring-boot-starter-actuator'
+		implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0'
+		implementation 'com.h2database:h2'
+		implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+		implementation 'org.projectlombok:lombok'
+		implementation 'org.modelmapper:modelmapper:3.1.1'
+		annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+		annotationProcessor 'org.projectlombok:lombok'
+		annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+		
+		testImplementation 'org.springframework.boot:spring-boot-starter-test'
+		testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	}
+	
+	bootJar {
+		enabled = true
+		mainClass = 'com.openplan.CommonApplication'
+		archiveFileName = 'common-server.jar'
+	}
+	jar { enabled = true }
+}

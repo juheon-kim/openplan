@@ -1,0 +1,98 @@
+package com.openplan.common.entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.ColumnDefault;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "TB_DESIGN_HISTORY")
+public class TbDesignHistory {
+    @Id
+    @Size(max = 14)
+    @Column(name = "DESIGN_HISTORY_ID", nullable = false, length = 14)
+    private String designHistoryId;
+
+    @Size(max = 14)
+    @NotNull
+    @Column(name = "DESIGN_ID", nullable = false, length = 14)
+    private String designId;
+
+    @Size(max = 14)
+    @NotNull
+    @Column(name = "CUSTOMER_ID", nullable = false, length = 14)
+    private String customerId;
+
+    @Size(max = 14)
+    @NotNull
+    @Column(name = "PRODUCT_ID", nullable = false, length = 14)
+    private String productId;
+
+    @Size(max = 100)
+    @NotNull
+    @Column(name = "DESIGN_NAME", nullable = false, length = 100)
+    private String designName;
+
+    @NotNull
+    @ColumnDefault("0.00")
+    @Column(name = "BASE_PREMIUM", nullable = false, precision = 10, scale = 2)
+    private BigDecimal basePremium;
+
+    @NotNull
+    @ColumnDefault("0.00")
+    @Column(name = "TOTAL_PREMIUM", nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalPremium;
+
+    @Size(max = 20)
+    @NotNull
+    @ColumnDefault("'PENDING'")
+    @Column(name = "DESIGN_STATUS", nullable = false, length = 20)
+    private String designStatus;
+
+    @Size(max = 500)
+    @Column(name = "ERROR_MESSAGE", length = 500)
+    private String errorMessage;
+
+    @Column(name = "PROCESSING_START_AT")
+    private Instant processingStartAt;
+
+    @Column(name = "PROCESSING_END_AT")
+    private Instant processingEndAt;
+
+    @NotNull
+    @ColumnDefault("'Y'")
+    @Lob
+    @Column(name = "IS_ACTIVE", nullable = false)
+    private String isActive;
+
+    @Size(max = 20)
+    @NotNull
+    @Column(name = "HISTORY_ACTION", nullable = false, length = 20)
+    private String historyAction;
+
+    @NotNull
+    @ColumnDefault("CURRENT_TIMESTAMP")
+    @Column(name = "CREATED_AT", nullable = false)
+    private Instant createdAt;
+
+    @Size(max = 100)
+    @NotNull
+    @Column(name = "CREATED_BY", nullable = false, length = 100)
+    private String createdBy;
+
+    @NotNull
+    @Column(name = "UPDATED_AT", nullable = false)
+    private Instant updatedAt;
+
+    @Size(max = 100)
+    @NotNull
+    @Column(name = "UPDATED_BY", nullable = false, length = 100)
+    private String updatedBy;
+}

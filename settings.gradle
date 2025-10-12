@@ -1,0 +1,3 @@
+rootProject.name = 'openacademy'
+include 'app'
+include 'common'
