@@ -20,6 +20,9 @@ gradle/wrapper/gradle-wrapper.jar
 *.swp
 *.swo
 
+# Claude AI 설정 파일
+.claude/
+
 # OS
 .DS_Store
 Thumbs.db
